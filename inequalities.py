@@ -4,6 +4,7 @@ from sage.all import *
 def genIneq( vecs ):
     polyhedron = Polyhedron ( vertices = vecs )
     ineqs = polyhedron.inequalities_list ()
+
     eqs = polyhedron.equations_list ()
     if len( eqs ) > 0:
         print( eqs )

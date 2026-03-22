@@ -15,7 +15,7 @@ Invalid = []
 #*************
 for v in range( 16 ):
     for u in range( 16 ):
-        if LAT[v, u] > 0:
+        if LAT[v, u] != 0:
             if -log2( abs( LAT[v, u] ) ) == 0:
                 Valid.append( toBit( u, 4 ) + toBit( v, 4 ) + [0,0] )
             elif -log2( abs( LAT[v, u] ) ) == 1:
@@ -66,6 +66,7 @@ for i in range( 16 ):
         l = ineq[0]
         for j in range( 10 ): # *
             l += ineq[j + 1] * vec[j]
+
         model.addConstr( l >= 0 )
 
 # round 1
